@@ -14,7 +14,7 @@ export const metadata = {
   description:
     "RIHVA is an emerging Indian clothing brand based in Delhi, bringing contemporary unisex fashion, everyday comfort and individual expression.",
 
-  applicationName: "RIHVA",
+  applicationName: "RIHVA", 
 
   keywords: [
     "RIHVA",
