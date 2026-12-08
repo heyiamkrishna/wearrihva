@@ -1,0 +1,387 @@
+
+/* ======================================
+   RIHVA PREMIUM NAVBAR
+====================================== */
+
+.rihva-navbar {
+  width: 100%;
+  height: 88px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1002;
+  background: #fafaf7;
+  border-bottom: 1px solid #e8e9e2;
+}
+
+/* LOGO */
+
+.rihva-nav-logo {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1004;
+}
+
+.rihva-nav-logo img {
+  width: 130px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* DESKTOP LINKS */
+
+.rihva-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+}
+
+.rihva-desktop-nav a {
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+  color: #777b72;
+  transition: color .3s ease;
+}
+
+.rihva-desktop-nav a:hover,
+.rihva-desktop-nav a.nav-active {
+  color: #183e2b;
+}
+
+.rihva-desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  height: 1px;
+  width: 0;
+  background: #183e2b;
+  transition: width .3s ease;
+}
+
+.rihva-desktop-nav a:hover::after,
+.rihva-desktop-nav a.nav-active::after {
+  width: 100%;
+}
+
+/* RIGHT SIDE */
+
+.rihva-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.rihva-discover {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  border: 1px solid #183e2b;
+  border-radius: 50px;
+  color: #183e2b;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all .3s ease;
+}
+
+.rihva-discover span {
+  font-size: 15px;
+  transition: transform .3s ease;
+}
+
+.rihva-discover:hover {
+  background: #183e2b;
+  color: white;
+}
+
+.rihva-discover:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* ======================================
+   HAMBURGER BUTTON
+====================================== */
+
+.rihva-menu-toggle {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #dfe2d9;
+  background: transparent;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1004;
+  transition: background .3s ease, border-color .3s ease;
+}
+
+.rihva-menu-toggle span {
+  display: block;
+  width: 17px;
+  height: 1.5px;
+  background: #183e2b;
+  transition:
+    transform .4s cubic-bezier(.77, 0, .18, 1),
+    width .3s ease,
+    background .3s ease;
+}
+
+.rihva-menu-toggle:hover span:first-child {
+  width: 22px;
+}
+
+.rihva-menu-toggle.is-open {
+  background: #183e2b;
+  border-color: #183e2b;
+}
+
+.rihva-menu-toggle.is-open span {
+  background: white;
+}
+
+.rihva-menu-toggle.is-open span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+  width: 19px;
+}
+
+.rihva-menu-toggle.is-open span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+  width: 19px;
+}
+
+/* ======================================
+   MOBILE MENU OVERLAY
+====================================== */
+
+.rihva-mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: #fafaf7;
+  visibility: hidden;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition:
+    clip-path .65s cubic-bezier(.77, 0, .18, 1),
+    opacity .4s ease,
+    visibility .65s;
+}
+
+.rihva-mobile-menu.menu-visible {
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+}
+
+.rihva-menu-content {
+  height: 100%;
+  min-height: 100svh;
+  padding: 115px 8% 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* MENU TOP */
+
+.rihva-menu-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #858a80;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* MENU LINKS */
+
+.rihva-mobile-links {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.rihva-mobile-links a {
+  display: grid;
+  grid-template-columns: 40px 1fr 35px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #e4e5dd;
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity .4s ease,
+    transform .4s ease,
+    color .3s ease;
+}
+
+.menu-visible .rihva-mobile-links a {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--item-index) * 100ms + 200ms);
+}
+
+.mobile-link-number {
+  color: #92968d;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.mobile-link-text {
+  font-size: clamp(32px, 8vw, 55px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: #191d18;
+  transition: color .3s ease;
+}
+
+.mobile-link-arrow {
+  justify-self: end;
+  font-size: 22px;
+  color: #899184;
+  transition: transform .3s ease;
+}
+
+.rihva-mobile-links a:hover .mobile-link-text,
+.rihva-mobile-links a.mobile-active .mobile-link-text {
+  color: #183e2b;
+}
+
+.rihva-mobile-links a:hover .mobile-link-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* MENU FOOTER */
+
+.rihva-menu-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-top: 25px;
+  border-top: 1px solid #e4e5dd;
+}
+
+.rihva-menu-bottom > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rihva-menu-bottom span,
+.rihva-menu-bottom p {
+  color: #858a80;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.rihva-menu-bottom a {
+  color: #183e2b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.rihva-menu-bottom p {
+  text-align: right;
+}
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media (max-width: 768px) {
+
+  .rihva-navbar {
+    height: 76px;
+    padding: 0 6%;
+  }
+
+  .rihva-nav-logo img {
+    width: 112px;
+  }
+
+  .rihva-desktop-nav {
+    display: none;
+  }
+
+  .rihva-menu-toggle {
+    display: flex;
+  }
+
+  .rihva-nav-right {
+    gap: 14px;
+  }
+
+  .rihva-discover {
+    padding: 10px 13px;
+    font-size: 10px;
+  }
+
+  .rihva-menu-content {
+    padding: 105px 7% 30px;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .rihva-navbar {
+    padding: 0 4%;
+  }
+
+  .rihva-nav-logo img {
+    width: 95px;
+  }
+
+  .rihva-discover {
+    padding: 9px 10px;
+    font-size: 9px;
+  }
+
+  .rihva-menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rihva-menu-content {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .mobile-link-text {
+    font-size: 32px;
+  }
+
+  .rihva-menu-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rihva-menu-bottom p {
+    text-align: left;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .rihva-navbar *,
+  .rihva-mobile-menu *,
+  .rihva-menu-toggle * {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

@@ -1,69 +1,99 @@
-import Image from "next/image";
+
+"use client";
+
+import { useEffect, useState } from "react";
+import "./home.css";
+import Navbar from "./components/Navbar";
 
 export default function Home() {
+  const [time, setTime] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime((prev) => (prev + 1) % 4);
+    }, 500);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="home">
+
+      {/* Animated background */}
+      <div className="background-pattern">
+        {Array.from({ length: 100 }).map((_, i) => (
+          <span
+            key={i}
+            style={{
+              left: `${(i * 37) % 100}%`,
+              top: `${(i * 19) % 100}%`,
+              animationDelay: `${(i % 10) * 0.4}s`,
+            }}
+          >
+            {i % 3 === 0 ? "R" : i % 3 === 1 ? "01" : "V"}
+          </span>
+        ))}
+      </div>
+
+   <Navbar/>
+
+      {/* Hero */}
+      <section className="hero">
+
+        <div className="announcement">
+          <span className="live-dot"></span>
+          A NEW FASHION EXPERIENCE IS COMING
+        </div>
+
+        <div className="hero-title">
+          <h1>RIHVA</h1>
+          <div className="title-line"></div>
+        </div>
+
+        <h2>
+          Redefining the way
+          <br />
+          <span>you express yourself.</span>
+        </h2>
+
+        <p className="hero-description">
+          Contemporary fashion. Individual expression.
+          <br />
+          A new chapter in everyday clothing is taking shape.
+        </p>
+
+        {/* Launch animation */}
+        <div className="launch-container">
+          <div className="launch-label">
+            <span className="launch-dot"></span>
+            WEBSITE UNDER DEVELOPMENT
+          </div>
+
+          <h3 className="launch-text">
+            LAUNCHING SOON
+            <span className="launch-dots">
+              {".".repeat(time)}
+            </span>
+          </h3>
+
+          <p className="launch-subtitle">
+            Something worth waiting for.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        <a href="/about" className="about-link">
+          GET TO KNOW US <span>↗</span>
+        </a>
+
+      </section>
+
+      {/* Bottom footer */}
+      <footer className="footer">
+        <span>© 2026 RIHVA. ALL RIGHTS RESERVED.</span>
+        <span>MADE FOR INDIVIDUAL EXPRESSION.</span>
+        <a href="/about">ABOUT RIHVA ↗</a>
+      </footer>
+
+    </main>
   );
 }
